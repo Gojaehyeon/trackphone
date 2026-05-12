@@ -1,0 +1,465 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 63;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		1AD024174A66F87302357DA9 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E3E0E18E4B86B1FF85FA716 /* ContentView.swift */; };
+		28A2D9CB7792A6EAF0950C5B /* TouchPacket.swift in Sources */ = {isa = PBXBuildFile; fileRef = B084FA1B2D06A3341C0D35F0 /* TouchPacket.swift */; };
+		4168A64938D035DF276A24A5 /* BonjourBrowser.swift in Sources */ = {isa = PBXBuildFile; fileRef = E90E432CF372371B7CFE425C /* BonjourBrowser.swift */; };
+		4CAEFCD6CF9B3CD0385046F0 /* Coordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B8258EED23CB29636FF310D /* Coordinator.swift */; };
+		76C0313A6B89B325787024AF /* TouchSender.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44171A359CAC0DD591D7454E /* TouchSender.swift */; };
+		82945F3D8700537A3FFA5AF9 /* TrackphoneMacApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = D71264A997B9C9BCF55B9ED2 /* TrackphoneMacApp.swift */; };
+		9490F377AFF78F41150B3F5E /* EventInjector.swift in Sources */ = {isa = PBXBuildFile; fileRef = C290F4FE039B459F061B8D24 /* EventInjector.swift */; };
+		A34E62C2CB3FE4FF6398EEFC /* ClientSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDBAA43DA5E3045BED7A78B1 /* ClientSession.swift */; };
+		C2A6D47946EAC24A79F27744 /* TouchPacket.swift in Sources */ = {isa = PBXBuildFile; fileRef = B084FA1B2D06A3341C0D35F0 /* TouchPacket.swift */; };
+		CED3EE9E9CDE527E02DEA1AF /* GestureEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7483FECCCF3DF0A63227B57A /* GestureEngine.swift */; };
+		E06B2BD157298738B3358259 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47753782581BCCBF06C407F0 /* RootView.swift */; };
+		E2CF4492DD4A5FD769C91CC1 /* TrackpadView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33B64695A5268B8330D9F226 /* TrackpadView.swift */; };
+		EBA40EB49AE4FC55251EBE3C /* TrackphoneApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B05D1713EA79EF3D07E58A2E /* TrackphoneApp.swift */; };
+		F95BB819796506118CA4BACB /* TouchReceiver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6781EAA38AD8EED52B3E23AB /* TouchReceiver.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		097ED7246D7CD786CCE0AD0C /* Trackphone.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Trackphone.entitlements; sourceTree = "<group>"; };
+		33B64695A5268B8330D9F226 /* TrackpadView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackpadView.swift; sourceTree = "<group>"; };
+		44171A359CAC0DD591D7454E /* TouchSender.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TouchSender.swift; sourceTree = "<group>"; };
+		47753782581BCCBF06C407F0 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		4F31361895C43BD762E35437 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		5B8258EED23CB29636FF310D /* Coordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Coordinator.swift; sourceTree = "<group>"; };
+		6781EAA38AD8EED52B3E23AB /* TouchReceiver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TouchReceiver.swift; sourceTree = "<group>"; };
+		72F44FA7A4B91B3EB2F7DFEA /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		7483FECCCF3DF0A63227B57A /* GestureEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GestureEngine.swift; sourceTree = "<group>"; };
+		9E3E0E18E4B86B1FF85FA716 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		B05D1713EA79EF3D07E58A2E /* TrackphoneApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackphoneApp.swift; sourceTree = "<group>"; };
+		B084FA1B2D06A3341C0D35F0 /* TouchPacket.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TouchPacket.swift; sourceTree = "<group>"; };
+		C290F4FE039B459F061B8D24 /* EventInjector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventInjector.swift; sourceTree = "<group>"; };
+		D71264A997B9C9BCF55B9ED2 /* TrackphoneMacApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackphoneMacApp.swift; sourceTree = "<group>"; };
+		DDBAA43DA5E3045BED7A78B1 /* ClientSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClientSession.swift; sourceTree = "<group>"; };
+		E19835DC76CFBB8D5426CA8C /* TrackphoneIOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TrackphoneIOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E90E432CF372371B7CFE425C /* BonjourBrowser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BonjourBrowser.swift; sourceTree = "<group>"; };
+		F66E21A13F80FC962AC604A2 /* TrackphoneMac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TrackphoneMac.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		154BC9437ED3FD0F1433D0FA = {
+			isa = PBXGroup;
+			children = (
+				3B92833B49F1517E906430EB /* iOS */,
+				DCAF70CA50B7330003B55642 /* Mac */,
+				4A8E3C9EC5E121502F84C271 /* Shared */,
+				2D55539D7874FFF5747ADE0D /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		2D55539D7874FFF5747ADE0D /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				E19835DC76CFBB8D5426CA8C /* TrackphoneIOS.app */,
+				F66E21A13F80FC962AC604A2 /* TrackphoneMac.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		36D458435163B508D2C17013 /* Input */ = {
+			isa = PBXGroup;
+			children = (
+				C290F4FE039B459F061B8D24 /* EventInjector.swift */,
+				7483FECCCF3DF0A63227B57A /* GestureEngine.swift */,
+			);
+			path = Input;
+			sourceTree = "<group>";
+		};
+		3B92833B49F1517E906430EB /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				DDBAA43DA5E3045BED7A78B1 /* ClientSession.swift */,
+				72F44FA7A4B91B3EB2F7DFEA /* Info.plist */,
+				47753782581BCCBF06C407F0 /* RootView.swift */,
+				33B64695A5268B8330D9F226 /* TrackpadView.swift */,
+				B05D1713EA79EF3D07E58A2E /* TrackphoneApp.swift */,
+				7643F690AD8BF8F4857D7DB6 /* Networking */,
+			);
+			path = iOS;
+			sourceTree = "<group>";
+		};
+		4A8E3C9EC5E121502F84C271 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				B084FA1B2D06A3341C0D35F0 /* TouchPacket.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		7643F690AD8BF8F4857D7DB6 /* Networking */ = {
+			isa = PBXGroup;
+			children = (
+				E90E432CF372371B7CFE425C /* BonjourBrowser.swift */,
+				44171A359CAC0DD591D7454E /* TouchSender.swift */,
+			);
+			path = Networking;
+			sourceTree = "<group>";
+		};
+		8FF9761633BD1CED4B9CD40B /* Networking */ = {
+			isa = PBXGroup;
+			children = (
+				6781EAA38AD8EED52B3E23AB /* TouchReceiver.swift */,
+			);
+			path = Networking;
+			sourceTree = "<group>";
+		};
+		DCAF70CA50B7330003B55642 /* Mac */ = {
+			isa = PBXGroup;
+			children = (
+				9E3E0E18E4B86B1FF85FA716 /* ContentView.swift */,
+				5B8258EED23CB29636FF310D /* Coordinator.swift */,
+				4F31361895C43BD762E35437 /* Info.plist */,
+				097ED7246D7CD786CCE0AD0C /* Trackphone.entitlements */,
+				D71264A997B9C9BCF55B9ED2 /* TrackphoneMacApp.swift */,
+				36D458435163B508D2C17013 /* Input */,
+				8FF9761633BD1CED4B9CD40B /* Networking */,
+			);
+			path = Mac;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		957FECDB4F865DB9AE3C5F61 /* TrackphoneIOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C813698068A0B79BC7F67B44 /* Build configuration list for PBXNativeTarget "TrackphoneIOS" */;
+			buildPhases = (
+				AB1DD64E45F164CC0480B9AE /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TrackphoneIOS;
+			packageProductDependencies = (
+			);
+			productName = TrackphoneIOS;
+			productReference = E19835DC76CFBB8D5426CA8C /* TrackphoneIOS.app */;
+			productType = "com.apple.product-type.application";
+		};
+		E693635FFADA63E7BDF0330A /* TrackphoneMac */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1C5FA88516A9B7B459023054 /* Build configuration list for PBXNativeTarget "TrackphoneMac" */;
+			buildPhases = (
+				5E367D1388A711B401F383B6 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TrackphoneMac;
+			packageProductDependencies = (
+			);
+			productName = TrackphoneMac;
+			productReference = F66E21A13F80FC962AC604A2 /* TrackphoneMac.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		B4B8FAF3897A4CFBFF90153B /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					957FECDB4F865DB9AE3C5F61 = {
+						ProvisioningStyle = Automatic;
+					};
+					E693635FFADA63E7BDF0330A = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = BE0E52D5C7FB3E8E4ACC2D13 /* Build configuration list for PBXProject "Trackphone" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 154BC9437ED3FD0F1433D0FA;
+			minimizedProjectReferenceProxies = 1;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				957FECDB4F865DB9AE3C5F61 /* TrackphoneIOS */,
+				E693635FFADA63E7BDF0330A /* TrackphoneMac */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		5E367D1388A711B401F383B6 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1AD024174A66F87302357DA9 /* ContentView.swift in Sources */,
+				4CAEFCD6CF9B3CD0385046F0 /* Coordinator.swift in Sources */,
+				9490F377AFF78F41150B3F5E /* EventInjector.swift in Sources */,
+				CED3EE9E9CDE527E02DEA1AF /* GestureEngine.swift in Sources */,
+				C2A6D47946EAC24A79F27744 /* TouchPacket.swift in Sources */,
+				F95BB819796506118CA4BACB /* TouchReceiver.swift in Sources */,
+				82945F3D8700537A3FFA5AF9 /* TrackphoneMacApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AB1DD64E45F164CC0480B9AE /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4168A64938D035DF276A24A5 /* BonjourBrowser.swift in Sources */,
+				A34E62C2CB3FE4FF6398EEFC /* ClientSession.swift in Sources */,
+				E06B2BD157298738B3358259 /* RootView.swift in Sources */,
+				28A2D9CB7792A6EAF0950C5B /* TouchPacket.swift in Sources */,
+				76C0313A6B89B325787024AF /* TouchSender.swift in Sources */,
+				E2CF4492DD4A5FD769C91CC1 /* TrackpadView.swift in Sources */,
+				EBA40EB49AE4FC55251EBE3C /* TrackphoneApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		119F70165BEE5C5BAA5E3DA0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				DEVELOPMENT_TEAM = RP5GZ99V95;
+				INFOPLIST_FILE = iOS/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.go.trackphone.ios;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		1B8C08BA59B3FF152ED20A81 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Mac/Trackphone.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Mac/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.go.trackphone.mac;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		2BA13123DE60A03584137E0F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.9;
+			};
+			name = Debug;
+		};
+		4D9B89757CBAA80CB9888137 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.9;
+			};
+			name = Release;
+		};
+		84C3BE3E6ADC67812190B7EE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Mac/Trackphone.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Mac/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.go.trackphone.mac;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		A82E0B5FB9F7FC789134B6E6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				DEVELOPMENT_TEAM = RP5GZ99V95;
+				INFOPLIST_FILE = iOS/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.go.trackphone.ios;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1C5FA88516A9B7B459023054 /* Build configuration list for PBXNativeTarget "TrackphoneMac" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				84C3BE3E6ADC67812190B7EE /* Debug */,
+				1B8C08BA59B3FF152ED20A81 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		BE0E52D5C7FB3E8E4ACC2D13 /* Build configuration list for PBXProject "Trackphone" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2BA13123DE60A03584137E0F /* Debug */,
+				4D9B89757CBAA80CB9888137 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		C813698068A0B79BC7F67B44 /* Build configuration list for PBXNativeTarget "TrackphoneIOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				119F70165BEE5C5BAA5E3DA0 /* Debug */,
+				A82E0B5FB9F7FC789134B6E6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = B4B8FAF3897A4CFBFF90153B /* Project object */;
+}

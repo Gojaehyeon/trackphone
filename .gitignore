@@ -1,0 +1,9 @@
+.DS_Store
+.omc/
+.claude/
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.swp
+.vscode/

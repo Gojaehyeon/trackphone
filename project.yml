@@ -1,0 +1,74 @@
+name: Trackphone
+options:
+  bundleIdPrefix: dev.go.trackphone
+  deploymentTarget:
+    iOS: "16.0"
+    macOS: "13.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+
+targets:
+  TrackphoneMac:
+    type: application
+    platform: macOS
+    deploymentTarget: "13.0"
+    sources:
+      - path: Mac
+      - path: Shared
+    info:
+      path: Mac/Info.plist
+      properties:
+        CFBundleDisplayName: Trackphone
+        CFBundleShortVersionString: "0.1.0"
+        LSMinimumSystemVersion: "13.0"
+        NSHumanReadableCopyright: ""
+        NSLocalNetworkUsageDescription: "Trackphone receives trackpad input from your iPhone over the local network."
+        NSBonjourServices:
+          - "_trackphone._udp"
+        LSUIElement: false
+    entitlements:
+      path: Mac/Trackphone.entitlements
+      properties:
+        com.apple.security.app-sandbox: false
+        com.apple.security.network.server: true
+        com.apple.security.network.client: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.go.trackphone.mac
+        MACOSX_DEPLOYMENT_TARGET: "13.0"
+        ENABLE_HARDENED_RUNTIME: NO
+        CODE_SIGN_IDENTITY: "-"
+        GENERATE_INFOPLIST_FILE: NO
+
+  TrackphoneIOS:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: iOS
+      - path: Shared
+    info:
+      path: iOS/Info.plist
+      properties:
+        CFBundleDisplayName: Trackphone
+        CFBundleShortVersionString: "0.1.0"
+        UILaunchScreen: {}
+        NSLocalNetworkUsageDescription: "Trackphone broadcasts your touch input to your Mac over the local network."
+        NSBonjourServices:
+          - "_trackphone._udp"
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UIRequiresFullScreen: true
+        UIApplicationSupportsIndirectInputEvents: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.go.trackphone.ios
+        IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
