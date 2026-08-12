@@ -84,6 +84,11 @@ final class GestureEngine {
             sawBegan = true
         }
         if sawBegan {
+            // Starting a session from zero fingers: re-read where the cursor actually is.
+            // If the built-in trackpad was used since, virtualCursor has drifted.
+            if prevIDs.isEmpty && !dragInProgress {
+                EventInjector.resyncCursor()
+            }
             cancelMomentumScroll()
             // Tap-and-drag: if a 1-finger touch begins within the prime window after a recent tap,
             // press the left button so subsequent motion becomes a drag.
