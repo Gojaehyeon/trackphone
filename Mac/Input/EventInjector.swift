@@ -226,12 +226,30 @@ enum EventInjector {
     }
 
     private static func clampToScreens(_ pt: CGPoint) -> CGPoint {
-        guard let frame = NSScreen.screens.map({ $0.frame }).reduce(nil, { (acc: CGRect?, r) -> CGRect in
-            acc.map { $0.union(r) } ?? r
-        }) else { return pt }
-        var p = pt
-        p.x = min(max(p.x, frame.minX), frame.maxX - 1)
-        p.y = min(max(p.y, frame.minY), frame.maxY - 1)
-        return p
+        // CGEvent uses Quartz coords (top-left origin, y down); NSScreen.frame uses AppKit (bottom-left, y up).
+        // Mixing them clamps the vertical range to the main display height, so use CGDisplayBounds.
+        var count: UInt32 = 0
+        CGGetActiveDisplayList(0, nil, &count)
+        var ids = [CGDirectDisplayID](repeating: 0, count: Int(count))
+        CGGetActiveDisplayList(count, &ids, &count)
+        let rects = ids.map { CGDisplayBounds($0) }
+        guard !rects.isEmpty else { return pt }
+
+        // Already on a display: leave it alone.
+        if rects.contains(where: { $0.contains(pt) }) { return pt }
+
+        // A union is one rectangle, so on layouts that do not tile cleanly it covers
+        // regions no display occupies (e.g. 1312x848 built-in with a 2560x1440 external
+        // to its left leaves x 0..1312, y 848..1440 empty). A cursor driven in there is
+        // off-screen and disappears — snap it to the nearest display instead.
+        var best = pt
+        var bestDist = Double.infinity
+        for r in rects {
+            let cx = min(max(pt.x, r.minX), r.maxX - 1)
+            let cy = min(max(pt.y, r.minY), r.maxY - 1)
+            let d = Double(hypot(pt.x - cx, pt.y - cy))
+            if d < bestDist { bestDist = d; best = CGPoint(x: cx, y: cy) }
+        }
+        return best
     }
 }

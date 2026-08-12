@@ -56,11 +56,18 @@ final class GestureEngine {
         var lastX: Float
         var lastY: Float
         var maxDelta: Float
+        var lastSeen: TimeInterval
     }
 
     func process(packet: TouchPacket) {
         let now = packet.ts
         defer { lastPacketTs = now }
+
+        // Touch data arrives over UDP, so an .ended packet can be dropped — and it is
+        // never sent at all if the app is backgrounded mid-touch. Without expiry a phantom
+        // finger persists forever and a 1-finger tap is counted as 2 (right click).
+        let staleCutoff = packet.ts - 1.0
+        tracked = tracked.filter { $0.value.lastSeen > staleCutoff }
 
         let active = Set(packet.touches.filter { $0.phase != .ended && $0.phase != .cancelled }.map { $0.id })
         let prevIDs = Set(tracked.keys)
@@ -72,11 +79,16 @@ final class GestureEngine {
                 id: sample.id, startedAt: now,
                 startX: sample.x, startY: sample.y,
                 lastX: sample.x, lastY: sample.y,
-                maxDelta: 0
+                maxDelta: 0, lastSeen: now
             )
             sawBegan = true
         }
         if sawBegan {
+            // Starting a session from zero fingers: re-read where the cursor actually is.
+            // If the built-in trackpad was used since, virtualCursor has drifted.
+            if prevIDs.isEmpty && !dragInProgress {
+                EventInjector.resyncCursor()
+            }
             cancelMomentumScroll()
             // Tap-and-drag: if a 1-finger touch begins within the prime window after a recent tap,
             // press the left button so subsequent motion becomes a drag.
@@ -97,6 +109,10 @@ final class GestureEngine {
         let ended = prevIDs.subtracting(active)
         let fingers = active.count
 
+        // Drop the pinch baseline when leaving 4 fingers, otherwise the next gesture
+        // measures against the previous one's spread and reads inverted.
+        if fingers < 4 { prevSpread = nil }
+
         // === Phase 2: gesture dispatch (handlers compare sample.x against tracked.lastX which holds the PREVIOUS frame's position) ===
         switch fingers {
         case 1:
@@ -109,9 +125,10 @@ final class GestureEngine {
             handleThreeFinger(packet: packet)
             resetTwo()
         default:
-            handleManyFinger(packet: packet, count: fingers)
+            handleManyFinger(packet: packet, count: fingers)   // pinch -> Launchpad / Show Desktop
+            handleThreeFinger(packet: packet)                  // swipe -> Mission Control / Spaces / App Expose
             resetTwo()
-            resetThree()
+            // No resetThree() here: it wiped the swipe tracking state every frame.
         }
 
         // === Phase 3: now persist new positions for next frame ===
@@ -122,6 +139,7 @@ final class GestureEngine {
                 t.maxDelta = max(t.maxDelta, hypotf(dx, dy))
                 t.lastX = sample.x
                 t.lastY = sample.y
+                t.lastSeen = now
                 tracked[sample.id] = t
             }
         }

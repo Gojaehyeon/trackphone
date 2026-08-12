@@ -3,6 +3,7 @@ import SwiftUI
 @main
 struct TrackphoneApp: App {
     @StateObject private var session = ClientSession()
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some Scene {
         WindowGroup {
@@ -11,6 +12,9 @@ struct TrackphoneApp: App {
                 .onAppear { session.start() }
                 .statusBarHidden(true)
                 .persistentSystemOverlays(.hidden)
+                .onChange(of: scenePhase) { phase in
+                    if phase == .active { session.reconnectIfNeeded() }
+                }
         }
     }
 }

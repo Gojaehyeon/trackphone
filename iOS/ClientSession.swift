@@ -43,6 +43,14 @@ final class ClientSession: ObservableObject {
         }
     }
 
+    /// iOS invalidates the UDP socket while backgrounded, so reconnect to the same host.
+    func reconnectIfNeeded() {
+        guard let host = connectedHost else { return }
+        sender.disconnect()
+        connect(to: host)
+    }
+
+
     func disconnect() {
         sender.sendControl(.bye)
         sender.disconnect()
