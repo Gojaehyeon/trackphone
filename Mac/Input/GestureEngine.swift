@@ -120,9 +120,10 @@ final class GestureEngine {
             handleThreeFinger(packet: packet)
             resetTwo()
         default:
-            handleManyFinger(packet: packet, count: fingers)
+            handleManyFinger(packet: packet, count: fingers)   // pinch -> Launchpad / Show Desktop
+            handleThreeFinger(packet: packet)                  // swipe -> Mission Control / Spaces / App Expose
             resetTwo()
-            resetThree()
+            // No resetThree() here: it wiped the swipe tracking state every frame.
         }
 
         // === Phase 3: now persist new positions for next frame ===
