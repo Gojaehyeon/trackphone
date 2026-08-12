@@ -104,6 +104,10 @@ final class GestureEngine {
         let ended = prevIDs.subtracting(active)
         let fingers = active.count
 
+        // Drop the pinch baseline when leaving 4 fingers, otherwise the next gesture
+        // measures against the previous one's spread and reads inverted.
+        if fingers < 4 { prevSpread = nil }
+
         // === Phase 2: gesture dispatch (handlers compare sample.x against tracked.lastX which holds the PREVIOUS frame's position) ===
         switch fingers {
         case 1:
