@@ -56,11 +56,18 @@ final class GestureEngine {
         var lastX: Float
         var lastY: Float
         var maxDelta: Float
+        var lastSeen: TimeInterval
     }
 
     func process(packet: TouchPacket) {
         let now = packet.ts
         defer { lastPacketTs = now }
+
+        // Touch data arrives over UDP, so an .ended packet can be dropped — and it is
+        // never sent at all if the app is backgrounded mid-touch. Without expiry a phantom
+        // finger persists forever and a 1-finger tap is counted as 2 (right click).
+        let staleCutoff = packet.ts - 1.0
+        tracked = tracked.filter { $0.value.lastSeen > staleCutoff }
 
         let active = Set(packet.touches.filter { $0.phase != .ended && $0.phase != .cancelled }.map { $0.id })
         let prevIDs = Set(tracked.keys)
@@ -72,7 +79,7 @@ final class GestureEngine {
                 id: sample.id, startedAt: now,
                 startX: sample.x, startY: sample.y,
                 lastX: sample.x, lastY: sample.y,
-                maxDelta: 0
+                maxDelta: 0, lastSeen: now
             )
             sawBegan = true
         }
@@ -122,6 +129,7 @@ final class GestureEngine {
                 t.maxDelta = max(t.maxDelta, hypotf(dx, dy))
                 t.lastX = sample.x
                 t.lastY = sample.y
+                t.lastSeen = now
                 tracked[sample.id] = t
             }
         }
