@@ -226,7 +226,13 @@ enum EventInjector {
     }
 
     private static func clampToScreens(_ pt: CGPoint) -> CGPoint {
-        guard let frame = NSScreen.screens.map({ $0.frame }).reduce(nil, { (acc: CGRect?, r) -> CGRect in
+        // CGEvent uses Quartz coords (top-left origin, y down); NSScreen.frame uses AppKit (bottom-left, y up).
+        // Mixing them clamps the vertical range to the main display height, so use CGDisplayBounds.
+        var count: UInt32 = 0
+        CGGetActiveDisplayList(0, nil, &count)
+        var ids = [CGDirectDisplayID](repeating: 0, count: Int(count))
+        CGGetActiveDisplayList(count, &ids, &count)
+        guard let frame = ids.map({ CGDisplayBounds($0) }).reduce(nil, { (acc: CGRect?, r) -> CGRect in
             acc.map { $0.union(r) } ?? r
         }) else { return pt }
         var p = pt
